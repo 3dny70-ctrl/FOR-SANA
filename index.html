@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عيد ميلاد سعيد يا سناء! 🎉</title>
+    <title>كتاب عيد ميلاد سناء 📖✨</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <script src="https://jsdelivr.net"></script>
     <style>
@@ -15,72 +15,192 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            overflow: hidden;
+            overflow-x: hidden;
         }
-        .card {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(10px);
+        .book {
+            background: rgba(255, 255, 255, 0.96);
             border-radius: 25px;
-            padding: 40px 30px;
-            max-width: 450px;
+            padding: 35px 25px;
+            max-width: 480px;
             width: 100%;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-            transition: transform 0.3s ease;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+            border-right: 12px solid #e84393;
+            position: relative;
         }
-        .cake { font-size: 70px; margin-bottom: 15px; animation: bounce 2s infinite; }
-        h1 { color: #e84393; font-size: 28px; font-weight: 900; margin-bottom: 5px; }
-        .eng-name { color: #fd79a8; font-size: 20px; font-weight: 700; letter-spacing: 2px; margin-bottom: 15px; }
-        p { color: #555; font-size: 18px; line-height: 1.7; margin-bottom: 25px; }
+        .page {
+            display: none;
+            animation: flipPage 0.6s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        .icon { font-size: 55px; margin-bottom: 10px; animation: bounce 2s infinite; }
+        h1, h2 { color: #e84393; font-weight: 900; margin-bottom: 15px; }
+        h1 { font-size: 26px; }
+        h2 { font-size: 22px; }
+        p {
+            color: #444;
+            font-size: 16.5px;
+            line-height: 1.95;
+            margin-bottom: 14px;
+            text-align: justify;
+            text-align-last: center;
+        }
+        .photo-frame {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #fd79a8;
+            margin: 10px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #ffd1e3;
+        }
         .btn {
             background: linear-gradient(45deg, #e84393, #fd79a8);
             color: white;
             border: none;
-            padding: 15px 35px;
-            font-size: 18px;
+            padding: 10px 22px;
+            font-size: 15px;
             font-weight: bold;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(232, 67, 147, 0.4);
-            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(232, 67, 147, 0.3);
+            transition: transform 0.2s;
         }
         .btn:hover { transform: scale(1.05); }
-        .hidden-message { display: none; margin-top: 20px; animation: fadeIn 1s ease; }
+        .btn.prev { background: #dfe6e9; color: #636e72; box-shadow: none; }
+        .page-num { color: #e84393; font-weight: bold; font-size: 15px; }
+
+        @keyframes flipPage {
+            0% { opacity: 0; transform: perspective(600px) rotateY(-25deg) translateX(-15px); }
+            100% { opacity: 1; transform: perspective(600px) rotateY(0deg) translateX(0); }
+        }
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            50% { transform: translateY(-8px); }
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <div class="cake">🎂</div>
-        <h1>كل عام وأنتِ بخير يا سناء! ✨</h1>
-        <div class="eng-name">Happy Birthday Sana</div>
-        <p>اليوم يوم مميز جدًا، جهزت لكِ مفاجأة بسيطة بمناسبة عيد ميلادك...</p>
-        
-        <button class="btn" id="openBtn" onclick="celebrate()">افتحي هديتك 🎁</button>
-
-        <div class="hidden-message" id="secretMessage">
-            <p style="color: #2d3436; font-weight: bold;">
-                أتمنى لكِ عامًا مليئًا بالسعادة، النجاح، وتحقيق كل أمنياتك! وجودك في حياتنا هو أجمل هدية. ❤️🎈
+    <div class="book">
+        <!-- الصفحة 1: الغلاف -->
+        <div class="page active" id="page1">
+            <div class="icon">📖✨</div>
+            <h1>إلى سناء.. في يوم ميلادك</h1>
+            <p style="font-weight: bold; color: #e84393; font-size: 18px;">Happy Birthday Sana 🎂</p>
+            <p>
+                اليوم ليس مجرد تاريخ يمر في التقويم، بل هو اليوم الذي أهدتني فيه الحياة أجمل إنسانة. جمعتُ لكِ في هذه الصفحات القليلة بعضًا مما يحمله قلبي لكِ، لأن الكلمات مهما كثرت تبقى عاجزة عن وصف مكانتك.
             </p>
+            <p style="font-size: 14px; color: #888; margin-top: 15px;">اقلبي الصفحة لتبدئي القراءة ❤️</p>
+        </div>
+
+        <!-- الصفحة 2: الشكر على وجودها -->
+        <div class="page" id="page2">
+            <div class="icon">🤍🌟</div>
+            <h2>شكرًا على وجودك في حياتي</h2>
+            <p>
+                أشكركِ من أعماق قلبي على وجودكِ في حياتي؛ وجودكِ الذي غيّر كل شيء للأجمل، وجعل للأيام طعمًا مختلفًا ومعنى أعمق. أنتِ النعمة التي أحمد الله عليها في كل وقت، والسند الذي يطمئن قلبي بمجرد تذكره.
+            </p>
+            <p>
+                شكرًا لأنكِ كنتِ دائمًا النور الذي يضيء عتمة الأيام، والضحكة التي تداوي تعب اللحظات، والروح النقية التي لم تتغير أبدًا.
+            </p>
+        </div>
+
+        <!-- الصفحة 3: صفاتها وجمال روحها -->
+        <div class="page" id="page3">
+            <div class="icon">🌸✨</div>
+            <h2>لأنكِ استثنائية يا سناء</h2>
+            <p>
+                في كل مرة أتأمل فيها تفاصيلك، أدرك كم أنا محظوظ بكِ. طيبة قلبك، عفويتك، صدق مشاعرك، واهتمامك بأدق التفاصيل تجعلكِ إنسانة نادرة لا تتكرر.
+            </p>
+            <p>
+                أنتِ الشخص الذي يمنح الحياة بهجة دون أن يتكلف، ويجعل كل من حوله يشعر بالراحة والأمان. كل عام وأنتِ أجمل قلب عرفته في حياتي.
+            </p>
+        </div>
+
+        <!-- الصفحة 4: الذكريات + صورة -->
+        <div class="page" id="page4">
+            <div class="icon">📸💫</div>
+            <h2>أجمل ذكريات العمر</h2>
+            <p>
+                كل لحظة جمعتنا، كل حديث عابر، وكل ضحكة خرجت من القلب معكِ هي كنز أحتفظ به في ذاكرتي. وجودكِ بجانبي يحول أبسط اللحظات إلى ذكريات لا تُنسى.
+            </p>
+            <img src="photo1.jpg" alt="ذكرى جميلة" class="photo-frame" onerror="this.style.display='none'">
+        </div>
+
+        <!-- الصفحة 5: دعاء وأمنيات -->
+        <div class="page" id="page5">
+            <div class="icon">🤲🌷</div>
+            <h2>أمنياتي لعامك الجديد</h2>
+            <p>
+                مع بداية عامكِ الجديد، أدعو الله أن يكتب لكِ سعادة لا تزول، وراحة بال تملأ قلبك، وتوفيقًا يرافق كل خطوة تخطينها. أتمنى أن تتحقق كل أحلامكِ التي طالما تمنيتها، وأن تبقي دائمًا مشرقة ومبتسمة كما عهدتك.
+            </p>
+            <p>
+                لا يستحق قلبكِ الجميل إلا الفرح، ولا تليق بعيونكِ إلا لمعة السعادة الدائمة.
+            </p>
+        </div>
+
+        <!-- الصفحة 6: الختام -->
+        <div class="page" id="page6">
+            <div class="icon">🎂🎈❤️</div>
+            <h2>كل عام وأنتِ بخير يا سناء</h2>
+            <p>
+                مهما مرت السنوات وتغيرت الظروف، ستبقين دائمًا الجزء الأجمل في حياتي، والشخص الذي أعتز بوجوده وأفخر به.
+            </p>
+            <p style="font-weight: bold; color: #e84393;">
+                عيد ميلاد سعيد يا أغلى الناس.. دمتِ لي سعادةً لا تنتهي! ❤️🎉
+            </p>
+        </div>
+
+        <!-- أزرار تقليب الصفحات -->
+        <div class="controls">
+            <button class="btn prev" id="prevBtn" onclick="changePage(-1)" style="visibility: hidden;">السابق</button>
+            <span class="page-num" id="pageIndicator">1 / 6</span>
+            <button class="btn" id="nextBtn" onclick="changePage(1)">الصفحة التالية ⬅️</button>
         </div>
     </div>
 
     <script>
+        let currentPage = 1;
+        const totalPages = 6;
+
+        function changePage(step) {
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            currentPage += step;
+            document.getElementById(`page${currentPage}`).classList.add('active');
+
+            document.getElementById('pageIndicator').innerText = `${currentPage} / ${totalPages}`;
+            document.getElementById('prevBtn').style.visibility = currentPage === 1 ? 'hidden' : 'visible';
+
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentPage === totalPages) {
+                nextBtn.innerText = 'احتفلي! 🎉';
+                nextBtn.onclick = celebrate;
+                celebrate();
+            } else {
+                nextBtn.innerText = 'الصفحة التالية ⬅️';
+                nextBtn.onclick = () => changePage(1);
+            }
+        }
+
         function celebrate() {
-            document.getElementById('secretMessage').style.display = 'block';
-            document.getElementById('openBtn').style.display = 'none';
-            
             confetti({
-                particleCount: 150,
-                spread: 80,
+                particleCount: 180,
+                spread: 90,
                 origin: { y: 0.6 }
             });
         }
